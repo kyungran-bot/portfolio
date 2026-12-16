@@ -231,7 +231,7 @@
 </style></head>
 <body>
 <a class="skip" href="#work">작업으로 건너뛰기</a>
-<header class="header"><a class="wordmark" href="#" aria-label="KIM KYUNG RAN 홈">KIM KYUNG RAN</a><span class="header-caption">DESIGN PORTFOLIO 2026<small>UI/UX · WEB · MOTION GRAPHICS</small></span><nav aria-label="주 메뉴"><a href="#work" id="work-nav">Work <sup>12</sup></a><a href="#about">About</a><a href="https://www.behance.net/kyungrankim1/projects" target="_blank" rel="noopener noreferrer">Behance ↗</a></nav></header>
+<header class="header"><a class="wordmark" href="#" aria-label="KIM KYUNG RAN 홈" hidden>KIM KYUNG RAN</a><span class="header-caption">DESIGN PORTFOLIO 2026<small>UI/UX · WEB · MOTION GRAPHICS</small></span><nav aria-label="주 메뉴"><a href="#work" id="work-nav">Work <sup>12</sup></a><a href="#about">About</a><a href="https://www.behance.net/kyungrankim1/projects" target="_blank" rel="noopener noreferrer">Behance ↗</a></nav></header>
 <main id="home">
 <section class="hero" aria-label="포트폴리오 소개">
 <div class="gallery-frame" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
@@ -682,6 +682,7 @@ function route(){
  const hash=location.hash,match=hash.match(/^#project\/([a-z]+)$/);
  const selected=match&&projects.find(p=>p.id===match[1]);
  const showWork=hash==='#work',wasHome=!homePage.hidden;
+ $('.header .wordmark').hidden=!showWork&&!selected;
  if(showWork)$('#work-nav').setAttribute('aria-current','page');
  else $('#work-nav').removeAttribute('aria-current');
  if(wasHome&&(selected||showWork))clearHover();
