@@ -234,6 +234,8 @@
 .project-card[href$="/karma"]:hover img{transform:none}
 .karma-live,.karma-story{margin-inline:4%}
 .karma-live .detail-cover{margin:0;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#000}
+.karma-live .embed-stage:has(iframe){max-height:100svh}
+body:has(.karma-live iframe:hover) .cursor-dot{opacity:0}
 .karma-start{position:absolute;inset:0;padding:0;width:100%;color:white}
 .karma-start img{width:100%;height:100%;max-height:none;object-fit:contain}
 .karma-start span{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.7em;white-space:nowrap;font-size:clamp(12px,1.35vw,22px);line-height:1.6;font-weight:500}
@@ -832,8 +834,25 @@ function renderProject(p){
  if(p.type==='web')bindExperience(p);
 }
 function webSection(p){return `<section class="experience" id="experience"><div class="experience-title"><div><p class="eyebrow">LIVE EXPERIENCE</p><h2>${projectSectionTitle}</h2><p>아래 화면에서 웹사이트를 직접 탐색할 수 있습니다.</p></div><a class="launch-link" href="${p.url}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a></div><div class="browser-frame"><div class="browser-toolbar"><span class="browser-dots" aria-hidden="true">● ● ●</span><span class="url-label">${new URL(p.url).host}</span><div class="viewport-buttons"><button data-device="desktop" aria-pressed="true">Desktop</button><button data-device="mobile" aria-pressed="false">Mobile</button></div><button id="reload-experience" aria-label="체험 다시 시작">↻</button></div><div class="embed-stage" id="embed-stage"><div class="launch-overlay" style="background-image:url('${cover(p)}')"><button class="launch-button" id="launch-experience"><span aria-hidden="true">↗</span>바로 체험하기</button></div></div></div><p class="embed-hint">일부 작업은 소리와 움직임을 포함합니다. 화면이 표시되지 않거나 조작이 어려우면 <a href="${p.url}" target="_blank" rel="noopener noreferrer">새 탭에서 체험해 주세요 ↗</a></p></section>`;}
+function centerKarmaPlayer(){
+ const player=$('.karma-live iframe');
+ if(!player)return;
+ const {top,bottom,height}=player.getBoundingClientRect();
+ if(bottom<=0||top>=innerHeight)return;
+ window.scrollBy({top:top+(height-innerHeight)/2,behavior:reduced.matches?'instant':'smooth'});
+}
+window.matchMedia?.('(orientation: portrait)').addEventListener('change',()=>requestAnimationFrame(centerKarmaPlayer));
 function bindExperience(p){
- function launch(){const stage=$('#embed-stage');stage.innerHTML='';const iframe=document.createElement('iframe');iframe.title=p.title+' 실제 웹사이트';iframe.src=p.url;iframe.setAttribute('allow','fullscreen; autoplay');iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads');iframe.referrerPolicy='strict-origin-when-cross-origin';stage.appendChild(iframe);}
+ function launch(){
+  const stage=$('#embed-stage'),iframe=document.createElement('iframe');
+  iframe.title=p.title+' 실제 웹사이트';
+  iframe.src=p.url;
+  iframe.setAttribute('allow','fullscreen; autoplay');
+  iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads');
+  iframe.referrerPolicy='strict-origin-when-cross-origin';
+  stage.replaceChildren(iframe);
+  if(p.id==='karma')requestAnimationFrame(centerKarmaPlayer);
+ }
  $('#launch-experience').addEventListener('click',launch);$('#reload-experience').addEventListener('click',launch);
  $$('[data-device]').forEach(b=>b.addEventListener('click',()=>{$('#embed-stage').classList.toggle('mobile',b.dataset.device==='mobile');$$('[data-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
 }
