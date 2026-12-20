@@ -352,10 +352,44 @@ body:has(.five-player video:hover) .cursor-dot{opacity:0}
  .five-layers span{font-size:10px}
  .five-story .eyebrow{margin-bottom:12px}
 }
+
+/* 붉은 양의 해 · 2027 New Year card */
+.project-card[href$="/newyear"] .project-cover{aspect-ratio:16/9;background:#64132d}
+.project-card[href$="/newyear"] .project-cover img{object-fit:contain}
+.project-card[href$="/newyear"]:hover img{transform:none}
+.newyear-live,.newyear-story{margin-inline:4%;word-break:keep-all;overflow-wrap:anywhere}
+.newyear-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);padding:10px 0;font-size:12px}
+.newyear-tools .eyebrow{margin:0}
+.newyear-tools .newyear-hint{margin:0 auto 0 0;color:#595954;line-height:1.7}
+.newyear-tools a,.newyear-tools button{padding:8px 0}
+.newyear-tools :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.newyear-live .embed-stage{height:auto;min-height:0;aspect-ratio:16/9;background:#64132d url('assets/newyear-cover.jpg') center/cover no-repeat}
+.newyear-live .embed-stage iframe{position:absolute;inset:0;width:100%;height:100%;margin:auto;background:transparent;transition:none}
+.newyear-live .embed-stage.mobile{height:clamp(540px,78svh,820px);aspect-ratio:auto;background:#e9e9e4}
+.newyear-live .embed-stage.mobile iframe{width:min(390px,100%)}
+body:has(.newyear-live iframe:hover) .cursor-dot{opacity:0}
+.newyear-story{margin-block:clamp(60px,7vw,116px)}
+.newyear-story h2{font-size:clamp(21px,2.1vw,32px);font-weight:500;letter-spacing:-.04em;margin:0}
+.newyear-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,36px);margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.newyear-pair figure{margin:0;min-width:0}
+.newyear-pair img{display:block;width:100%;height:auto}
+.newyear-pair h3{font-size:clamp(19px,1.7vw,28px);font-weight:500;letter-spacing:-.04em;margin:22px 0 10px}
+.newyear-pair p{font-size:clamp(14px,1.05vw,17px);line-height:1.9;letter-spacing:-.015em;max-width:36em;margin:0;color:#494943}
+@media(max-width:850px){
+ .newyear-tools{justify-content:space-between;gap:4px 18px}
+ .newyear-tools .newyear-hint{order:1;flex-basis:100%;margin-bottom:6px}
+}
+@media(max-width:680px){
+ .newyear-live,.newyear-story{margin-inline:6%}
+ .newyear-live .embed-stage,.newyear-live .embed-stage.mobile{height:clamp(410px,min(182vw,74svh),850px);aspect-ratio:auto;background:#64132d}
+ .newyear-live .embed-stage.mobile iframe{width:100%}
+ .newyear-pair{grid-template-columns:1fr;gap:40px}
+ .newyear-pair h3{margin:16px 0 8px}
+}
 </style></head>
 <body>
 <a class="skip" href="#work">작업으로 건너뛰기</a>
-<header class="header"><a class="wordmark" href="#" aria-label="KIM KYUNG RAN 홈">KIM KYUNG RAN</a><span class="header-caption">DESIGN PORTFOLIO 2026<small>UI/UX · WEB · MOTION GRAPHICS</small></span><nav aria-label="주 메뉴"><a href="#work" id="work-nav">Work <sup>14</sup></a><a href="#about">About</a><a href="https://www.behance.net/kyungrankim1/projects" target="_blank" rel="noopener noreferrer">Behance ↗</a></nav></header>
+<header class="header"><a class="wordmark" href="#" aria-label="KIM KYUNG RAN 홈">KIM KYUNG RAN</a><span class="header-caption">DESIGN PORTFOLIO 2026<small>UI/UX · WEB · MOTION GRAPHICS</small></span><nav aria-label="주 메뉴"><a href="#work" id="work-nav">Work <sup>15</sup></a><a href="#about">About</a><a href="https://www.behance.net/kyungrankim1/projects" target="_blank" rel="noopener noreferrer">Behance ↗</a></nav></header>
 <main id="home">
 <section class="hero" aria-label="포트폴리오 소개">
 <div class="gallery-frame" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
@@ -395,7 +429,7 @@ body:has(.five-player video:hover) .cursor-dot{opacity:0}
 <footer class="footer"><a href="#" class="footer-name">KIM KYUNG RAN</a><span>© 2026 · A world of perspectives.</span><a href="#">BACK TO TOP ↑</a></footer>
 </main>
 <main id="work-page" hidden tabindex="-1" aria-labelledby="work-heading">
-<section class="work-section" aria-labelledby="work-heading"><div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORKS</p><h2 id="work-heading">A closer look</h2></div><div class="filters" role="group" aria-label="프로젝트 분류"><button data-filter="all" aria-pressed="true">All <sup>14</sup></button><button data-filter="uiux" aria-pressed="false">UI/UX <sup>04</sup></button><button data-filter="web" aria-pressed="false">Web <sup>06</sup></button><button data-filter="editorial" aria-pressed="false">Editorial <sup>01</sup></button><button data-filter="branding" aria-pressed="false">Branding <sup>01</sup></button><button data-filter="motion" aria-pressed="false">Motion Graphics <sup>01</sup></button><button data-filter="media" aria-pressed="false">Media Art <sup>01</sup></button></div></div><div class="project-grid" id="project-grid"></div></section>
+<section class="work-section" aria-labelledby="work-heading"><div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORKS</p><h2 id="work-heading">A closer look</h2></div><div class="filters" role="group" aria-label="프로젝트 분류"><button data-filter="all" aria-pressed="true">All <sup>15</sup></button><button data-filter="uiux" aria-pressed="false">UI/UX <sup>04</sup></button><button data-filter="web" aria-pressed="false">Web <sup>07</sup></button><button data-filter="editorial" aria-pressed="false">Editorial <sup>01</sup></button><button data-filter="branding" aria-pressed="false">Branding <sup>01</sup></button><button data-filter="motion" aria-pressed="false">Motion Graphics <sup>01</sup></button><button data-filter="media" aria-pressed="false">Media Art <sup>01</sup></button></div></div><div class="project-grid" id="project-grid"></div></section>
 <footer class="footer"><a href="#" class="footer-name">KIM KYUNG RAN</a><span>© 2026 · A world of perspectives.</span><a href="#work">BACK TO TOP ↑</a></footer>
 </main>
 <main id="project-page" hidden tabindex="-1"></main>
@@ -418,14 +452,15 @@ const projects=[
  {id:'youth',title:'서대문구청 × 청춘역 2025',type:'branding',category:'BRANDING · PROMOTION',short:'지역 축제의 브랜딩과 프로모션',description:'서대문구 청년창업축제 ‘청춘역 2025’의 브랜드를 기획하고 로고를 새롭게 디자인했습니다. 메인 비주얼과 홍보 콘텐츠 제작부터 SNS 계정 운영, 아티스트 섭외까지 맡았습니다.',pdf:'youth-2025.pdf'},
  {id:'eeip',title:'eeip 이입',type:'editorial',category:'EDITORIAL · INSTAGRAM MAGAZINE',short:'각자의 서울, 그리고 그 사이의 이야기들',description:'저마다의 시선으로 바라본 서울을 담는 Instagram 매거진 ‘eeip 이입’입니다. 매거진의 브랜드를 설계하고 매주 콘텐츠를 기획·제작합니다.',url:'https://www.instagram.com/eeip.seoul/'},
  {id:'karma',title:'업사체험',type:'web',category:'WEB · INTERACTIVE GAME',short:'나의 선택은 어떤 업을 남길까?',description:'불교의 업(業)과 윤회를 일상 속 선택으로 풀어낸 인터랙티브 웹 게임입니다. 50초 안에 여섯 번의 선택을 마치면 가장 빠르게 내린 결정에 따라 열여덟 가지 다음 생 중 하나를 마주합니다.',url:'https://kyungran-bot.github.io/Karma-simulation/',hero:'assets/karma/title.webp',orbitSlots:[12,34]},
- {id:'five',title:'5개의 나',type:'media',category:'MEDIA ART · TOUCHDESIGNER',short:'한 번의 손짓에 남는 다섯 겹의 나',description:'불교의 오온(五蘊)을 몸짓과 소리로 풀어낸 인터랙티브 미디어아트입니다. 양손을 움직이면 다섯 글자가 시차를 두고 손의 궤적을 따라가고, 주변 소리의 크기에 따라 배경의 입자가 변합니다.',video:'assets/five/demo.mp4',orbitSlots:[16,33]}
+ {id:'five',title:'5개의 나',type:'media',category:'MEDIA ART · TOUCHDESIGNER',short:'한 번의 손짓에 남는 다섯 겹의 나',description:'불교의 오온(五蘊)을 몸짓과 소리로 풀어낸 인터랙티브 미디어아트입니다. 양손을 움직이면 다섯 글자가 시차를 두고 손의 궤적을 따라가고, 주변 소리의 크기에 따라 배경의 입자가 변합니다.',video:'assets/five/demo.mp4',orbitSlots:[16,33]},
+ {id:'newyear',title:'붉은 양의 해',type:'web',category:'WEB · INTERACTIVE CARD',short:'털실 한 올에 담은 새해 인사',description:'2027년 정미년을 맞아 만든 인터랙티브 연하장입니다. 붉은 바탕에 수놓은 서른여섯 줄의 점선에 서로 다른 새해 인사를 숨겼습니다. 받는 사람이 직접 한 줄을 골라 자신에게 닿는 안부를 발견할 수 있도록 했습니다.',url:'https://kyungran-bot.github.io/newyear-2027/',cover:'assets/newyear-cover.jpg',orbitSlots:[18,27]}
 ];
 // Keep eOrth archived locally while excluding it from all public navigation.
 const archivedEorth=projects.find(p=>p.id==='eorth');
 projects.splice(projects.findIndex(p=>p.id==='eorth'),1);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cover=p=>`assets/${p.id}-cover.webp`;
+const cover=p=>p.cover||`assets/${p.id}-cover.webp`;
 const studyRevision={fnky:'proof-1',alter:'proof-1',youth:'proof-1'};
 const studyURL=(p,url)=>studyRevision[p.id]?url+'?rev='+studyRevision[p.id]:url;
 const sourceLink=p=>p.pdf?studyURL(p,p.pdf):`https://www.figma.com/design/AdTIgbxRn5zYB5NbjDOY6E/portfolio?node-id=${p.node.replace(':','-')}`;
@@ -676,6 +711,12 @@ function footer(){return '<footer class="footer"><a href="#" class="footer-name"
 
 // PROJECT uses the gallery's short caption. Leave unfilled fields blank to display a dash.
 const detailData={
+ newyear:{
+  subtitle:'2027 정미년 연하장',
+  year:'2026.12',
+  team:'1인 프로젝트',
+  role:'연하장 기획 · 그래픽 디자인\n인터랙션 설계 및 반응형 웹 개발'
+ },
  five:{
   year:'2026.11',
   team:'1인 프로젝트',
@@ -972,7 +1013,40 @@ function bindFiveFilm(){
  };
 }
 
+function newyearSection(p){
+ return `<section class="newyear-live" id="experience" aria-labelledby="newyear-experience">
+   <div class="newyear-tools">
+    <p class="eyebrow" id="newyear-experience">LIVE EXPERIENCE</p>
+    <p class="newyear-hint">연하장 아래쪽 점선에 마우스를 올리거나 손가락으로 짚어 보세요.</p>
+    <div class="viewport-buttons">
+     <button type="button" data-device="desktop" aria-pressed="true" aria-controls="embed-stage">Desktop</button>
+     <button type="button" data-device="mobile" aria-pressed="false" aria-controls="embed-stage">Mobile</button>
+    </div>
+    <a href="${p.url}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+   </div>
+   <div class="embed-stage" id="embed-stage"></div>
+  </section>
+  <section class="newyear-story" aria-labelledby="newyear-about">
+   <h2 id="newyear-about">${projectSectionTitle}</h2>
+   <div class="newyear-pair">
+    <figure>
+     <img src="assets/newyear-wool.jpg" width="1080" height="720" loading="lazy" alt="숫자 2의 윗부분에 그린 양의 얼굴과 나선형 뿔, 흰 양털의 가장자리">
+     <figcaption><h3>숫자로 그린 양</h3>
+      <p>숫자 2와 7이 휘어지는 자리에 양의 얼굴과 둥글게 말린 뿔을 그렸습니다. 숫자의 흰 윤곽을 따라 가느다란 선을 불규칙하게 겹쳐 보송한 양털의 질감을 살렸습니다.</p>
+     </figcaption>
+    </figure>
+    <figure>
+     <img src="assets/newyear-note.jpg" width="1080" height="720" loading="lazy" alt="붉은 바탕의 점선 사이로 대각선을 따라 나타난 ‘다음에 보자는 말, 올해는 꼭’">
+     <figcaption><h3>한 땀씩 꺼내 읽는 안부</h3>
+      <p>점선을 짚으면 예주체로 쓴 인사말이 대각선을 따라 한 글자씩 나타납니다. 흰 양털 모양의 커서가 글자 위를 지날 때는 겹친 획만 붉게 바뀌어 문장을 계속 읽을 수 있습니다.</p>
+     </figcaption>
+    </figure>
+   </div>
+  </section>`;
+}
+
 function projectBody(p){
+ if(p.id==='newyear')return newyearSection(p);
  if(p.id==='five')return fiveSection(p);
  if(p.id==='karma')return karmaSection(p);
  const content=p.type==='editorial'?magazineSection(p):p.type==='motion'?motionSection(p):p.type==='web'?webSection(p):caseSection(p);
@@ -1014,7 +1088,11 @@ function bindExperience(p){
   stage.replaceChildren(iframe);
   if(p.id==='karma')requestAnimationFrame(centerKarmaPlayer);
  }
- $('#launch-experience').addEventListener('click',launch);$('#reload-experience').addEventListener('click',launch);
+ if(p.id==='newyear')launch();
+ else{
+  $('#launch-experience').addEventListener('click',launch);
+  $('#reload-experience').addEventListener('click',launch);
+ }
  $$('[data-device]').forEach(b=>b.addEventListener('click',()=>{$('#embed-stage').classList.toggle('mobile',b.dataset.device==='mobile');$$('[data-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
 }
 function route(){
