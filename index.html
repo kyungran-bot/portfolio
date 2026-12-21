@@ -58,10 +58,11 @@
 .project-card[href$="/poem"] .project-cover{aspect-ratio:1046/584;background:#fff}.project-card[href$="/poem"] .project-cover img{object-fit:contain}.project-card[href$="/poem"]:hover img{transform:none}.orbit-card[href$="/poem"] img{object-fit:contain;background:#fff}.detail-cover[data-project="poem"]{max-height:none}.detail-cover[data-project="poem"] img{height:auto;max-height:none;object-fit:contain}#project-page:has(.detail-cover[data-project="poem"]) .launch-overlay{background-size:contain;background-repeat:no-repeat;background-color:#fff}
 
 .project-card[href$="/tteokbi"] .project-cover{aspect-ratio:2980/1548;background:#21150d}.project-card[href$="/tteokbi"] .project-cover img{object-fit:contain}.project-card[href$="/tteokbi"]:hover img{transform:none}.orbit-card[href$="/tteokbi"] img{object-fit:contain;background:#21150d}.detail-cover[data-project="tteokbi"]{max-height:none}.detail-cover[data-project="tteokbi"] img{height:auto;max-height:none;object-fit:contain}#project-page:has(.detail-cover[data-project="tteokbi"]) .launch-overlay{background-size:contain;background-repeat:no-repeat;background-color:#21150d}
-.header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.header-caption{grid-column:1;grid-row:1;justify-self:start}.header .wordmark{grid-column:2;grid-row:1;justify-self:center}.header nav{grid-column:3;grid-row:1;justify-self:end}
+:root{--nav-inset:4%}
+.header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:var(--nav-inset)}.header-caption{grid-column:1;grid-row:1;justify-self:start}.header .wordmark{grid-column:2;grid-row:1;justify-self:center}.header nav{grid-column:3;grid-row:1;justify-self:end}
 .cursor-ink,.cursor-dot{position:fixed;inset:0;pointer-events:none;z-index:2147483646;mix-blend-mode:difference}.cursor-ink{width:100vw;height:100vh}.cursor-dot{inset:auto;top:0;left:0;width:0;height:0;opacity:0;z-index:2147483647}.cursor-dot:before{content:'';position:absolute;width:15px;height:15px;left:-7.5px;top:-7.5px;border-radius:50%;background:#fff;transition:scale .15s}.cursor-dot.visible{opacity:1}.cursor-dot.pressed:before{scale:.7}
 @media(hover:hover) and (pointer:fine){.ink-cursor-enabled,.ink-cursor-enabled *{cursor:none!important}}
-@media(max-width:680px){.header{padding:0 4%;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.header-caption{font-size:clamp(6.5px,2vw,9px);letter-spacing:.025em}.header-caption small{font-size:clamp(5px,1.6vw,7.5px);letter-spacing:.01em;margin-top:3px}.header .wordmark{font-size:11px;gap:5px}.header nav{font-size:9px;gap:10px}}
+@media(max-width:680px){.header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.header-caption{font-size:clamp(6.5px,2vw,9px);letter-spacing:.025em}.header-caption small{font-size:clamp(5px,1.6vw,7.5px);letter-spacing:.01em;margin-top:3px}.header .wordmark{font-size:11px;gap:5px}.header nav{font-size:9px;gap:10px}}
 
 .project-card[href$="/youth"] .project-cover{aspect-ratio:16/9}.project-card[href$="/youth"] .project-cover img,.orbit-card[href$="/youth"] img{object-fit:contain}.project-card[href$="/youth"]:hover img{transform:none}.detail-cover[data-project="youth"]{max-height:none}.detail-cover[data-project="youth"] img{height:auto;max-height:none;object-fit:contain}.filters{flex-wrap:wrap}
 
@@ -179,19 +180,19 @@
 @media(max-width:680px) and (max-height:700px){
  .hero{--orbit-size:min(100vw,530px)}
 }
-/* Both number and label columns stay fixed as the globe moves. */
+/* Align the labels with the navigation edge. Reserve the first column for ×. */
 .globe-tools{
  position:absolute;top:min(39%,calc(var(--gallery-space) / 2));transform:translateY(-50%);
- left:var(--work-left);width:106px;
+ right:var(--nav-inset);width:100px;
  z-index:4;user-select:none;-webkit-user-select:none;
 }
 .globe-tools button{
- display:grid;grid-template-columns:1.45em 1fr 14px;align-items:center;gap:10px;
- width:100%;min-height:40px;padding:0;text-align:left;letter-spacing:.06em;
+ display:grid;grid-template-columns:14px 1.45em minmax(0,1fr);align-items:center;gap:8px;
+ width:100%;min-height:40px;padding:0;text-align:right;letter-spacing:.06em;
  color:#51514e;font-size:12px;font-weight:500;line-height:1;
 }
-.globe-tools button span:first-child{font-size:10px;color:#878782;font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.globe-tools button span:last-child{width:fit-content;position:relative}
+.globe-tools button span:first-child{grid-column:2;justify-self:start;font-size:10px;color:#878782;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.globe-tools button span:last-child{grid-column:3;justify-self:end;position:relative}
 .globe-tools button span:last-child:after{
  content:"";position:absolute;inset:auto 0 -5px;height:1px;background:currentColor;
  transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
@@ -199,28 +200,23 @@
 .globe-tools button:focus-visible{outline:1px solid #999;outline-offset:1px}
 .globe-tools button[aria-pressed="true"],.globe-tools button:focus-visible{color:#101010}
 .globe-tools button:is([aria-pressed="true"],:focus-visible) span:last-child:after{transform:scaleX(1)}
-.globe-tools button[aria-pressed="true"]:after{content:"×";font:15px/1 Arial,sans-serif;color:#636360;text-align:center}
+.globe-tools button[aria-pressed="true"]:after{content:"×";grid-area:1/1;font:15px/1 Arial,sans-serif;color:#636360;text-align:center}
 @media(hover:hover){
  body:has(.globe-tools button:hover) .cursor-dot:before{scale:.45}
  .globe-tools button:hover{color:#101010}
  .globe-tools button:hover span:last-child:after{transform:scaleX(1)}
 }
-#globe-hint{position:absolute;top:calc(100% + 7px);left:0;color:#696966;font-size:9px;line-height:1.4;letter-spacing:.065em;white-space:nowrap}
+#globe-hint{position:absolute;top:calc(100% + 7px);right:0;text-align:right;color:#696966;font-size:9px;line-height:1.4;letter-spacing:.065em;white-space:nowrap}
 .globe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .orbit-wrap.playing,.orbit-wrap.playing .orbit{pointer-events:none;user-select:none;-webkit-user-select:none}
 #globe-pad{position:absolute;inset:15%;width:70%;height:70%;border-radius:50%;padding:0;touch-action:none;pointer-events:auto;-webkit-touch-callout:none}
 #globe-pad:focus-visible{outline:1px dashed #a3a3a0;outline-offset:0}
-@media(min-width:681px) and (max-width:1000px){
- .orbit-wrap{left:min(53%,calc(var(--work-left) - .32 * var(--orbit-size) - 36px))}
-}
 @media(max-width:680px){
- .globe-tools{top:clamp(34px,calc(47% - .32 * var(--orbit-size) - 186px),12%);right:4%;width:auto;transform:none}
- .globe-tools button{position:relative;grid-template-columns:12px 1fr;min-height:38px;gap:4px;font-size:10px}
- .globe-tools button[aria-pressed="true"]:after{position:absolute;left:-18px}
+ .globe-tools{top:clamp(34px,calc(47% - .32 * var(--orbit-size) - 186px),12%);width:86px;transform:none}
+ .globe-tools button{min-height:38px;gap:5px;font-size:10px}
  .globe-tools button span:first-child,#globe-hint{font-size:9px}
- #globe-hint{top:calc(100% + 3px);left:auto;right:0;width:94px;text-align:right}
+ #globe-hint{top:calc(100% + 3px);width:94px}
 }
-@media(max-width:375px){.globe-tools button{gap:3px;font-size:9px}}
 @media(max-height:710px) and (max-width:680px){.globe-tools button{min-height:34px}}
 /* Project facts flow with the heading and stay above the artwork. */
 #project-page:focus{outline:0}
@@ -959,19 +955,13 @@ document.addEventListener('keydown',e=>{
   ready(toy);sample(toy,e.key==='ArrowRight'?1:-1);
  }
 });
-// Track the actual Work link, including changes in font metrics and project count.
-const workLink=$('#work-nav'),hero=playTools.parentElement;
 const playLayout=new ResizeObserver(()=>{
- if(!hero.clientWidth)return;
- const left=workLink.getBoundingClientRect().left-hero.getBoundingClientRect().left;
- hero.style.setProperty('--work-left',left+'px');
  if(!toy)return;
  Object.assign(toy,playBounds());
  toy.x=bound(toy.x,-toy.left,toy.right);
  toy.y=Math.max(toy.y,-toy.up);
 });
-playLayout.observe(workLink.parentElement);
-playLayout.observe(hero);
+playLayout.observe(playTools.parentElement);
 window.addEventListener('blur',()=>{if(toy?.grab)stopPlay();});
 
 function animate(time){
